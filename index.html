@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carpenter - Needaman Carpentry & Maintenance</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="top-banner">
+    Contact us for a <span>FREE quote!</span> Specialising in Finish Carpentry and Wainscot
+  </div>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <img src="logo.png" alt="Needaman Carpentry & Maintenance">
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="about-us.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact-us.html">Contact Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-badge">Est. 1999</div>
+    <h1>Needaman Carpentry &amp; Maintenance</h1>
+    <p>Quality Finish Carpentry, Wainscoting, Renovations &amp; Property Maintenance across Caboolture, Bribie Island, Sunshine Coast &amp; Brisbane North.</p>
+    <a href="contact-us.html" class="btn">Get a FREE Quote</a>
+  </section>
+
+  <section class="container">
+    <h2 class="section-title">Project Gallery</h2>
+    <p class="section-subtitle">Browse 147 completed carpentry, joinery, renovation, and maintenance projects. Click any photo to enlarge.</p>
+    <div id="gallery" class="gallery-grid"></div>
+  </section>
+
+  <section class="section-alt">
+    <div class="container" style="text-align:center;">
+      <h2 class="section-title">Subscribe</h2>
+      <p class="section-subtitle">Sign up with your email address to receive updates and news.</p>
+      <form action="https://web3forms.com" method="POST" class="subscribe-box">
+        <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+        <input type="hidden" name="subject" value="New Website Newsletter Subscriber">
+        <input type="email" name="email" placeholder="Email Address" required>
+        <button type="submit" class="btn">Sign up</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <h3>Connect With Us</h3>
+    <p>Call Mal for a Free Quote: <a href="tel:0409724743">0409 724 743</a></p>
+    <p>Serving Caboolture / Bribie Island, Sunshine Coast &amp; Brisbane North</p>
+    <p class="copyright">Copyright &copy; 2026 Needaman Carpentry &amp; Maintenance - All Rights Reserved.</p>
+  </footer>
+
+  <div id="lightbox" class="lightbox" onclick="this.classList.remove('open')">
+    <span class="lightbox-close">&times;</span>
+    <img id="lightbox-img" src="" alt="Enlarged Project Photo">
+  </div>
+
+  <script>
+    const gallery = document.getElementById('gallery');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+
+    for (let i = 1; i <= 147; i++) {
+      const img = document.createElement('img');
+      img.src = `${i}.webp`;
+      img.alt = `Needaman Carpentry Project ${i}`;
+      img.loading = 'lazy';
+      img.onclick = () => {
+        lightboxImg.src = img.src;
+        lightbox.classList.add('open');
+      };
+      gallery.appendChild(img);
+    }
+  </script>
+</body>
+</html>
