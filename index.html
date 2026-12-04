@@ -111,13 +111,29 @@
   </footer>
 
   <script>
-    // =========================================================
-    // EASY HOMEPAGE PHOTO PICKER:
-    // Change this number (1 to 147) to switch the main hero photo!
-    // =========================================================
-    const HERO_PHOTO_NUMBER = 1;
+      <script>
+  const FAVORITE_PHOTOS = Array.from({length: 147}, (_, i) => i + 1).sort(() => Math.random() - 0.5);
 
-    document.getElementById('hero-photo').src = `imagepg${HERO_PHOTO_NUMBER}.webp`;
+    const FAVORITE_PHOTOS =;
+
+    const heroImg = document.querySelector('.hero-photo');
+    let currentIndex = 0;
+
+    // Show the first photo immediately
+    heroImg.src = `imagepg${FAVORITE_PHOTOS[0]}.webp`;
+    heroImg.style.transition = 'opacity 0.6s ease-in-out';
+
+    // Smoothly rotate every 4 seconds
+    setInterval(() => {
+      heroImg.style.opacity = 0;
+      setTimeout(() => {
+        currentIndex = (currentIndex + 1) % FAVORITE_PHOTOS.length;
+        heroImg.src = `imagepg${FAVORITE_PHOTOS[currentIndex]}.webp`;
+        heroImg.style.opacity = 1;
+      }, 600);
+    }, 4000);
+  </script>
+
   </script>
 </body>
 </html>
