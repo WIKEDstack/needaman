@@ -90,7 +90,7 @@
     </div>
   </div>
 
-  <script>
+    <script>
     const gallery = document.getElementById('gallery');
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
@@ -106,6 +106,7 @@
       img.src = `imagepg${i}.webp`;
       img.alt = `Needaman Carpentry Project ${i}`;
       img.loading = 'lazy';
+      img.onerror = () => item.remove();
 
       const tag = document.createElement('span');
       tag.className = 'photo-num';
@@ -128,5 +129,6 @@
       window.location.href = 'index.html';
     };
   </script>
+
 </body>
 </html>
