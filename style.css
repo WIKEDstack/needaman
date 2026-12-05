@@ -344,7 +344,7 @@ footer h3 { color: #ffffff; margin-bottom: 10px; }
 footer a { color: var(--gold); font-weight: 600; }
 .copyright { margin-top: 25px; font-size: 0.85rem; color: #888888; }
 
-/* Responsive Adjustments */
+/* Responsive Adjustments for Tablet & Mobile */
 @media (max-width: 1050px) {
   .est-badge {
     left: 16px;
@@ -367,7 +367,76 @@ footer a { color: var(--gold); font-weight: 600; }
 }
 
 @media (max-width: 640px) {
-  .hero-photo { height: 360px; }
-  nav ul { gap: 14px; }
-  nav a { font-size: 0.78rem; }
+  .top-banner {
+    font-size: 0.78rem;
+    gap: 10px;
+    padding: 6px 10px;
+  }
+  .snowflake {
+    width: 16px;
+    height: 16px;
+  }
+  .nav-container {
+    padding: 10px 14px;
+    gap: 8px;
+  }
+  .logo-box {
+    padding: 6px 10px;
+  }
+  .logo-box img {
+    height: 58px;
+  }
+  nav {
+    width: 100%;
+    order: 3;
+    border-top: 1px solid #efefef;
+    padding-top: 8px;
+  }
+  nav ul {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+  }
+  nav a {
+    font-size: 0.74rem;
+    letter-spacing: 1px;
+  }
+  .hero {
+    padding: 0 15px 40px;
+  }
+  .hero-media-wrapper {
+    margin-bottom: 24px;
+  }
+  .hero-photo {
+    height: 260px;
+  }
+  .est-badge {
+    left: 10px;
+    bottom: 10px;
+    padding: 7px 14px;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+  }
+  .hero h1,
+  .page-header h1 {
+    font-size: 1.65rem;
+  }
+  .hero p,
+  .page-header p {
+    font-size: 0.96rem;
+  }
+  .page-header {
+    padding: 40px 15px 35px;
+  }
+  .container {
+    padding: 40px 15px;
+  }
+  .section-title {
+    font-size: 1.55rem;
+  }
+  .btn {
+    padding: 11px 22px;
+    font-size: 0.9rem;
+  }
 }
+
