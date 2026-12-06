@@ -65,7 +65,7 @@
     <h1>Project Gallery</h1>
     <p>Browse our completed carpentry, joinery, wainscoting, renovation, and maintenance projects. Click any photo to enlarge or set it as the homepage feature photo.</p>
     <div style="margin-top: 22px;">
-      <a href="https://instagram.com" target="_blank" rel="noopener" class="btn btn-outline" style="font-size: 0.9rem; padding: 10px 22px;">
+      <a href="https://instagram.com/needamancarpentry/" target="_blank" rel="noopener" class="btn btn-outline" style="font-size: 0.9rem; padding: 10px 22px;">
         Follow @needamancarpentry on Instagram (10K+ Followers)
       </a>
     </div>
@@ -73,6 +73,13 @@
 
   <!-- Project Gallery Grid -->
   <section class="container">
+    <div id="edit-bar" style="display:none; background:#141414; border:2px solid #d4af37; padding:18px; border-radius:6px; margin-bottom:25px; text-align:center; color:#ffffff;">
+      <strong style="color:#d4af37; font-size:1.1rem;">Visual Gallery Organizer Mode</strong>
+      <p style="font-size:0.9rem; margin:6px 0 14px; color:#d4d4d4;">Type descriptions below any photo, use &larr; / &rarr; to move matching photos side by side, then click the button to copy your updated <code>photos.js</code> code.</p>
+      <button id="copy-photos-btn" type="button" class="btn">Copy Updated photos.js Code</button>
+      <span id="copy-status" style="display:block; margin-top:8px; color:#FFEA00; font-weight:700;"></span>
+    </div>
+
     <div id="gallery" class="gallery-grid"></div>
   </section>
 
@@ -102,59 +109,103 @@
     const lightboxImg = document.getElementById('lightbox-img');
     const lightboxCaption = document.getElementById('lightbox-caption');
     const setHeroBtn = document.getElementById('set-hero-btn');
+    const editBar = document.getElementById('edit-bar');
+    const copyPhotosBtn = document.getElementById('copy-photos-btn');
+    const copyStatus = document.getElementById('copy-status');
+
+    const isEditMode = new URLSearchParams(window.location.search).get('edit') === '1';
+    if (isEditMode) editBar.style.display = 'block';
+
     let selectedPhotoFile = "";
+    let workingPhotos = PROJECT_PHOTOS.map(p => ({ ...p }));
 
-    PROJECT_PHOTOS.forEach((photo, idx) => {
-      const item = document.createElement('div');
-      item.className = 'gallery-item';
-      item.style.background = '#ffffff';
-      item.style.border = '1px solid #e5e5e5';
+    function renderGallery() {
+      gallery.innerHTML = '';
 
-      const imgWrap = document.createElement('div');
-      imgWrap.style.position = 'relative';
+      workingPhotos.forEach((photo, idx) => {
+        const item = document.createElement('div');
+        item.className = 'gallery-item';
+        item.style.background = '#ffffff';
+        item.style.border = '1px solid #e5e5e5';
 
-      const img = document.createElement('img');
-      img.src = photo.file;
-      img.alt = photo.info || `Needaman Carpentry Project ${idx + 1}`;
-      img.loading = 'lazy';
-      img.style.border = 'none';
-      img.onerror = () => item.remove();
+        const imgWrap = document.createElement('div');
+        imgWrap.style.position = 'relative';
 
-      const tag = document.createElement('span');
-      tag.className = 'photo-num';
-      tag.textContent = `#${idx + 1}`;
+        const img = document.createElement('img');
+        img.src = photo.file;
+        img.alt = photo.info || `Needaman Carpentry Project ${idx + 1}`;
+        img.loading = 'lazy';
+        img.style.border = 'none';
+        img.onerror = () => {
+          if (!isEditMode) item.remove();
+        };
 
-      imgWrap.appendChild(img);
-      imgWrap.appendChild(tag);
-      item.appendChild(imgWrap);
+        const tag = document.createElement('span');
+        tag.className = 'photo-num';
+        tag.textContent = `#${idx + 1} (${photo.file})`;
 
-      if (photo.info && photo.info.trim() !== "") {
-        const captionBox = document.createElement('div');
-        captionBox.style.padding = '10px 12px';
-        captionBox.style.fontSize = '0.88rem';
-        captionBox.style.color = '#1c1c1c';
-        captionBox.style.fontWeight = '500';
-        captionBox.style.lineHeight = '1.35';
-        captionBox.textContent = photo.info;
-        item.appendChild(captionBox);
-      }
+        imgWrap.appendChild(img);
+        imgWrap.appendChild(tag);
+        item.appendChild(imgWrap);
 
-      item.onclick = () => {
-        selectedPhotoFile = photo.file;
-        lightboxImg.src = photo.file;
-        lightboxCaption.textContent = photo.info
-          ? `#${idx + 1} — ${photo.info} (${photo.file})`
-          : `Photo #${idx + 1} (${photo.file})`;
-        lightbox.classList.add('open');
-      };
+        if (isEditMode) {
+          const controls = document.createElement('div');
+          controls.style.padding = '10px';
+          controls.style.background = '#f9f9f9';
 
-      gallery.appendChild(item);
-    });
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.value = photo.info || '';
+          input.placeholder = 'Type photo info here...';
+          input.style.width = '100%';
+          input.style.padding = '7px';
+          input.style.marginBottom = '8px';
+          input.style.border = '1px solid #ccc';
+          input.style.borderRadius = '4px';
+          input.style.fontSize = '0.88rem';
+          input.oninput = (e) => {
+            workingPhotos[idx].info = e.target.value;
+          };
 
-    setHeroBtn.onclick = () => {
-      localStorage.setItem('needaman_hero_file', selectedPhotoFile);
-      window.location.href = 'index.html';
-    };
-  </script>
-</body>
-</html>
+          const btnRow = document.createElement('div');
+          btnRow.style.display = 'flex';
+          btnRow.style.justifyContent = 'space-between';
+          btnRow.style.gap = '6px';
+
+          const leftBtn = document.createElement('button');
+          leftBtn.type = 'button';
+          leftBtn.textContent = '← Left';
+          leftBtn.style.flex = '1';
+          leftBtn.style.padding = '5px';
+          leftBtn.style.cursor = 'pointer';
+          leftBtn.disabled = idx === 0;
+          leftBtn.onclick = () => {
+            [workingPhotos[idx - 1], workingPhotos[idx]] = [workingPhotos[idx], workingPhotos[idx - 1]];
+            renderGallery();
+          };
+
+          const rightBtn = document.createElement('button');
+          rightBtn.type = 'button';
+          rightBtn.textContent = 'Right →';
+          rightBtn.style.flex = '1';
+          rightBtn.style.padding = '5px';
+          rightBtn.style.cursor = 'pointer';
+          rightBtn.disabled = idx === workingPhotos.length - 1;
+          rightBtn.onclick = () => {
+            [workingPhotos[idx + 1], workingPhotos[idx]] = [workingPhotos[idx], workingPhotos[idx + 1]];
+            renderGallery();
+          };
+
+          btnRow.appendChild(leftBtn);
+          btnRow.appendChild(rightBtn);
+          controls.appendChild(input);
+          controls.appendChild(btnRow);
+          item.appendChild(controls);
+        } else {
+          if (photo.info && photo.info.trim() !== "") {
+            const captionBox = document.createElement('div');
+            captionBox.style.padding = '10px 12px';
+            captionBox.style.fontSize = '0.88rem';
+            captionBox.style.color = '#1c1c1c';
+            captionBox.style.fontWeight = '500';
+            captionBox.style.lineHeight = '1.35';
