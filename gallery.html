@@ -117,7 +117,14 @@
     if (isEditMode) editBar.style.display = 'block';
 
     let selectedPhotoFile = "";
-    let workingPhotos = PROJECT_PHOTOS.map(p => ({ ...p }));
+    const savedDraft = localStorage.getItem('needaman_photos_draft');
+    let workingPhotos = (isEditMode && savedDraft)
+      ? JSON.parse(savedDraft)
+      : PROJECT_PHOTOS.map(p => ({ ...p }));
+
+    function saveDraft() {
+      localStorage.setItem('needaman_photos_draft', JSON.stringify(workingPhotos));
+    }
 
     function renderGallery() {
       gallery.innerHTML = '';
@@ -165,6 +172,7 @@
           input.style.fontSize = '0.88rem';
           input.oninput = (e) => {
             workingPhotos[idx].info = e.target.value;
+            saveDraft();
           };
 
           const btnRow = document.createElement('div');
@@ -181,6 +189,7 @@
           leftBtn.disabled = idx === 0;
           leftBtn.onclick = () => {
             [workingPhotos[idx - 1], workingPhotos[idx]] = [workingPhotos[idx], workingPhotos[idx - 1]];
+            saveDraft();
             renderGallery();
           };
 
@@ -193,6 +202,7 @@
           rightBtn.disabled = idx === workingPhotos.length - 1;
           rightBtn.onclick = () => {
             [workingPhotos[idx + 1], workingPhotos[idx]] = [workingPhotos[idx], workingPhotos[idx + 1]];
+            saveDraft();
             renderGallery();
           };
 
@@ -209,7 +219,7 @@
             captionBox.style.color = '#1c1c1c';
             captionBox.style.fontWeight = '500';
             captionBox.style.lineHeight = '1.35';
-                        captionBox.textContent = photo.info;
+            captionBox.textContent = photo.info;
             item.appendChild(captionBox);
           }
 
@@ -234,7 +244,8 @@
       });
       const output = `const PROJECT_PHOTOS = [\n${lines.join(',\n')}\n];\n`;
       navigator.clipboard.writeText(output).then(() => {
-        copyStatus.textContent = 'Copied! Now open photos.js on GitHub, paste, and click Commit.';
+        localStorage.removeItem('needaman_photos_draft');
+        copyStatus.textContent = 'Copied! Now open photos.js on GitHub, press Ctrl+A, Delete, Paste, and Commit.';
       });
     };
 
@@ -245,6 +256,8 @@
 
     renderGallery();
   </script>
+
+ 
 </body>
 </html>
 
