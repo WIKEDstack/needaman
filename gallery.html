@@ -91,8 +91,7 @@
     <p>Serving Caboolture / Bribie Island, Sunshine Coast &amp; Brisbane North</p>
     <p class="copyright">Copyright &copy; 2026 Needaman Carpentry &amp; Maintenance - All Rights Reserved.</p>
   </footer>
-
-  <!-- Lightbox Modal with Set as Homepage Photo Button -->
+  <!-- Lightbox Modal -->
   <div id="lightbox" class="lightbox" onclick="if(event.target === this) this.classList.remove('open')">
     <span class="lightbox-close" onclick="document.getElementById('lightbox').classList.remove('open')">&times;</span>
     <img id="lightbox-img" src="" alt="Enlarged Project Photo">
@@ -102,7 +101,7 @@
     </div>
   </div>
 
-  <script src="photos.js?v=1"></script>
+  <script src="photos.js?v=2"></script>
   <script>
     const gallery = document.getElementById('gallery');
     const lightbox = document.getElementById('lightbox');
@@ -114,26 +113,20 @@
     const copyStatus = document.getElementById('copy-status');
 
     const isEditMode = new URLSearchParams(window.location.search).get('edit') === '1';
-    if (isEditMode) editBar.style.display = 'block';
+    if (isEditMode && editBar) editBar.style.display = 'block';
 
     let selectedPhotoFile = "";
     const savedDraft = localStorage.getItem('needaman_photos_draft');
-    let workingPhotos = (isEditMode && savedDraft)
-      ? JSON.parse(savedDraft)
-      : PROJECT_PHOTOS.map(p => ({ ...p }));
+    let workingPhotos = (isEditMode && savedDraft) ? JSON.parse(savedDraft) : PROJECT_PHOTOS.map(p => ({ ...p }));
 
-    function saveDraft() {
-      localStorage.setItem('needaman_photos_draft', JSON.stringify(workingPhotos));
-    }
+    function saveDraft() { localStorage.setItem('needaman_photos_draft', JSON.stringify(workingPhotos)); }
 
     function renderGallery() {
       gallery.innerHTML = '';
-
       workingPhotos.forEach((photo, idx) => {
         const item = document.createElement('div');
         item.className = 'gallery-item';
-        item.style.background = '#ffffff';
-        item.style.border = '1px solid #e5e5e5';
+        item.style.cssText = 'background:#fff; border:1px solid #e5e5e5;';
 
         const imgWrap = document.createElement('div');
         imgWrap.style.position = 'relative';
@@ -143,121 +136,78 @@
         img.alt = photo.info || `Needaman Carpentry Project ${idx + 1}`;
         img.loading = 'lazy';
         img.style.border = 'none';
-        img.onerror = () => {
-          if (!isEditMode) item.remove();
-        };
+        img.onerror = () => { if (!isEditMode) item.remove(); };
 
         const tag = document.createElement('span');
         tag.className = 'photo-num';
         tag.textContent = `#${idx + 1} (${photo.file})`;
 
-        imgWrap.appendChild(img);
-        imgWrap.appendChild(tag);
+        imgWrap.append(img, tag);
         item.appendChild(imgWrap);
 
         if (isEditMode) {
           const controls = document.createElement('div');
-          controls.style.padding = '10px';
-          controls.style.background = '#f9f9f9';
+          controls.style.cssText = 'padding:10px; background:#f9f9f9;';
 
           const input = document.createElement('input');
           input.type = 'text';
           input.value = photo.info || '';
           input.placeholder = 'Type photo info here...';
-          input.style.width = '100%';
-          input.style.padding = '7px';
-          input.style.marginBottom = '8px';
-          input.style.border = '1px solid #ccc';
-          input.style.borderRadius = '4px';
-          input.style.fontSize = '0.88rem';
-          input.oninput = (e) => {
-            workingPhotos[idx].info = e.target.value;
-            saveDraft();
-          };
+          input.style.cssText = 'width:100%; padding:7px; margin-bottom:8px; border:1px solid #ccc; border-radius:4px; font-size:0.88rem;';
+          input.oninput = (e) => { workingPhotos[idx].info = e.target.value; saveDraft(); };
 
           const btnRow = document.createElement('div');
-          btnRow.style.display = 'flex';
-          btnRow.style.justifyContent = 'space-between';
-          btnRow.style.gap = '6px';
+          btnRow.style.cssText = 'display:flex; gap:6px;';
 
           const leftBtn = document.createElement('button');
           leftBtn.type = 'button';
           leftBtn.textContent = '← Left';
-          leftBtn.style.flex = '1';
-          leftBtn.style.padding = '5px';
-          leftBtn.style.cursor = 'pointer';
+          leftBtn.style.cssText = 'flex:1; padding:5px; cursor:pointer;';
           leftBtn.disabled = idx === 0;
-          leftBtn.onclick = () => {
-            [workingPhotos[idx - 1], workingPhotos[idx]] = [workingPhotos[idx], workingPhotos[idx - 1]];
-            saveDraft();
-            renderGallery();
-          };
+          leftBtn.onclick = () => { [workingPhotos[idx - 1], workingPhotos[idx]] = [workingPhotos[idx], workingPhotos[idx - 1]]; saveDraft(); renderGallery(); };
 
           const rightBtn = document.createElement('button');
           rightBtn.type = 'button';
           rightBtn.textContent = 'Right →';
-          rightBtn.style.flex = '1';
-          rightBtn.style.padding = '5px';
-          rightBtn.style.cursor = 'pointer';
+          rightBtn.style.cssText = 'flex:1; padding:5px; cursor:pointer;';
           rightBtn.disabled = idx === workingPhotos.length - 1;
-          rightBtn.onclick = () => {
-            [workingPhotos[idx + 1], workingPhotos[idx]] = [workingPhotos[idx], workingPhotos[idx + 1]];
-            saveDraft();
-            renderGallery();
-          };
+          rightBtn.onclick = () => { [workingPhotos[idx + 1], workingPhotos[idx]] = [workingPhotos[idx], workingPhotos[idx + 1]]; saveDraft(); renderGallery(); };
 
-          btnRow.appendChild(leftBtn);
-          btnRow.appendChild(rightBtn);
-          controls.appendChild(input);
-          controls.appendChild(btnRow);
+          btnRow.append(leftBtn, rightBtn);
+          controls.append(input, btnRow);
           item.appendChild(controls);
         } else {
           if (photo.info && photo.info.trim() !== "") {
             const captionBox = document.createElement('div');
-            captionBox.style.padding = '10px 12px';
-            captionBox.style.fontSize = '0.88rem';
-            captionBox.style.color = '#1c1c1c';
-            captionBox.style.fontWeight = '500';
-            captionBox.style.lineHeight = '1.35';
+            captionBox.style.cssText = 'padding:10px 12px; font-size:0.88rem; color:#1c1c1c; font-weight:500; line-height:1.35;';
             captionBox.textContent = photo.info;
             item.appendChild(captionBox);
           }
-
           item.onclick = () => {
             selectedPhotoFile = photo.file;
             lightboxImg.src = photo.file;
-            lightboxCaption.textContent = photo.info
-              ? `#${idx + 1} — ${photo.info} (${photo.file})`
-              : `Photo #${idx + 1} (${photo.file})`;
+            lightboxCaption.textContent = photo.info ? `#${idx + 1} — ${photo.info} (${photo.file})` : `Photo #${idx + 1} (${photo.file})`;
             lightbox.classList.add('open');
           };
         }
-
         gallery.appendChild(item);
       });
     }
 
-    copyPhotosBtn.onclick = () => {
-      const lines = workingPhotos.map(p => {
-        const cleanInfo = (p.info || '').replace(/\\/g, '\\\\').replace(/"/g, '\\"');
-        return `  { file: "${p.file}", info: "${cleanInfo}" }`;
-      });
-      const output = `const PROJECT_PHOTOS = [\n${lines.join(',\n')}\n];\n`;
-      navigator.clipboard.writeText(output).then(() => {
-        localStorage.removeItem('needaman_photos_draft');
-        copyStatus.textContent = 'Copied! Now open photos.js on GitHub, press Ctrl+A, Delete, Paste, and Commit.';
-      });
-    };
+    if (copyPhotosBtn) {
+      copyPhotosBtn.onclick = () => {
+        const lines = workingPhotos.map(p => `  { file: "${p.file}", info: "${(p.info || '').replace(/\\/g, '\\\\').replace(/"/g, '\\"')}" }`);
+        navigator.clipboard.writeText(`const PROJECT_PHOTOS = [\n${lines.join(',\n')}\n];\n`).then(() => {
+          localStorage.removeItem('needaman_photos_draft');
+          copyStatus.textContent = 'Copied! Now open photos.js on GitHub, press Ctrl+A, Delete, Paste, and Commit.';
+        });
+      };
+    }
 
-    setHeroBtn.onclick = () => {
-      localStorage.setItem('needaman_hero_file', selectedPhotoFile);
-      window.location.href = 'index.html';
-    };
-
+    setHeroBtn.onclick = () => { localStorage.setItem('needaman_hero_file', selectedPhotoFile); window.location.href = 'index.html'; };
     renderGallery();
   </script>
-
- 
 </body>
 </html>
 
+  
