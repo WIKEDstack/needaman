@@ -1,12 +1,10 @@
 const PROJECT_PHOTOS = [
-  { file: "imagepg1.webp", info: "" },
-  { file: "imagepg2.webp", info: "" },
+  { file: "imagepg1.webp", info: "solid beech banchtop from std stock" },
+  { file: "imagepg2.webp", info: "solid beech banchtop from std stock2" },
   { file: "imagepg3.webp", info: "" },
   { file: "imagepg4.webp", info: "" },
   { file: "imagepg5.webp", info: "" },
-  { file: "imagepg6.webp", info: "" },
-  { file: "imagepg7.webp", info: "" },
-  { file: "imagepg8.webp", info: "" },const PROJECT_PHOTOS = [
+  { file: "imagepg6.webp", info: "" },const PROJECT_PHOTOS = [
   { file: "imagepg1.webp", info: "solid beech banchtop from std stock" },
   { file: "imagepg2.webp", info: "solid beech banchtop from std stock2" },
   { file: "imagepg3.webp", info: "" },
@@ -154,6 +152,8 @@ const PROJECT_PHOTOS = [
   { file: "imagepg147.webp", info: "" }
 ];
 
+  { file: "imagepg7.webp", info: "" },
+  { file: "imagepg8.webp", info: "" },
   { file: "imagepg9.webp", info: "" },
   { file: "imagepg10.webp", info: "" },
   { file: "imagepg11.webp", info: "" },
