@@ -105,7 +105,7 @@
     <p class="copyright">Copyright &copy; 2026 Needaman Carpentry &amp; Maintenance - All Rights Reserved.</p>
   </footer>
 
-  <script src="photos.js?v=2"></script>
+    <script src="photos.js?v=2"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const heroImg = document.querySelector(".hero-photo");
@@ -123,31 +123,50 @@
         if (foundIdx > -1) currentIndex = foundIdx;
       }
 
-      function showHeroPhoto(idx) {
-        const item = PROJECT_PHOTOS[idx];
-        if (!item) return;
-
-        heroImg.src = item.file;
-        heroImg.alt = item.info || "Needaman Carpentry & Maintenance project";
-        if (heroCaption) {
-          heroCaption.textContent = item.info || "";
+      // Preload the next image so it switches instantaneously
+      function preloadNext(idx) {
+        const nextIdx = (idx + 1) % PROJECT_PHOTOS.length;
+        const nextItem = PROJECT_PHOTOS[nextIdx];
+        if (nextItem && nextItem.file) {
+          const img = new Image();
+          img.src = nextItem.file;
         }
       }
 
-      // Show initial photo immediately
-      showHeroPhoto(currentIndex);
-      heroImg.style.transition = "opacity 0.6s ease-in-out";
-
-      // Skip broken files safely without locking up the browser
       let errorCount = 0;
-      heroImg.onerror = () => {
-        errorCount++;
-        if (errorCount < PROJECT_PHOTOS.length) {
-          currentIndex = (currentIndex + 1) % PROJECT_PHOTOS.length;
-          showHeroPhoto(currentIndex);
-          heroImg.style.opacity = 1;
-        }
-      };
+
+      function showHeroPhoto(idx, fadeIn = false) {
+        const item = PROJECT_PHOTOS[idx];
+        if (!item) return;
+
+        heroImg.onload = () => {
+          errorCount = 0;
+          if (heroCaption) {
+            heroCaption.textContent = item.info || "";
+          }
+          if (fadeIn) {
+            heroImg.style.opacity = 1;
+          }
+          preloadNext(idx);
+        };
+
+        heroImg.onerror = () => {
+          errorCount++;
+          if (errorCount < PROJECT_PHOTOS.length) {
+            currentIndex = (currentIndex + 1) % PROJECT_PHOTOS.length;
+            showHeroPhoto(currentIndex, fadeIn);
+          } else {
+            heroImg.style.opacity = 1;
+          }
+        };
+
+        heroImg.alt = item.info || "Needaman Carpentry & Maintenance project";
+        heroImg.src = item.file;
+      }
+
+      // Show initial photo immediately
+      heroImg.style.transition = "opacity 0.6s ease-in-out";
+      showHeroPhoto(currentIndex, false);
 
       // Rotate smoothly every 4 seconds
       if (PROJECT_PHOTOS.length > 1) {
@@ -155,13 +174,13 @@
           heroImg.style.opacity = 0;
           setTimeout(() => {
             currentIndex = (currentIndex + 1) % PROJECT_PHOTOS.length;
-            showHeroPhoto(currentIndex);
-            heroImg.style.opacity = 1;
+            showHeroPhoto(currentIndex, true);
           }, 600);
-        }, 4000);
+               }, 4000);
       }
     });
   </script>
 </body>
 </html>
+
 
