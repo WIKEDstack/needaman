@@ -96,7 +96,6 @@
       </form>
     </div>
   </section>
-
   <!-- Footer -->
   <footer>
     <h3>Connect With Us</h3>
@@ -106,41 +105,63 @@
     <p class="copyright">Copyright &copy; 2026 Needaman Carpentry &amp; Maintenance - All Rights Reserved.</p>
   </footer>
 
-  <script src="photos.js?v=1"></script>
+  <script src="photos.js?v=2"></script>
   <script>
-    const heroImg = document.querySelector('.hero-photo');
-    const heroCaption = document.getElementById('hero-caption');
-    const pickedFile = localStorage.getItem('needaman_hero_file');
+    document.addEventListener("DOMContentLoaded", () => {
+      const heroImg = document.querySelector(".hero-photo");
+      const heroCaption = document.getElementById("hero-caption");
 
-    let currentIndex = 0;
-    if (pickedFile) {
-      const foundIdx = PROJECT_PHOTOS.findIndex(p => p.file === pickedFile);
-      if (foundIdx > -1) currentIndex = foundIdx;
-    }
+      if (!heroImg || typeof PROJECT_PHOTOS === "undefined" || PROJECT_PHOTOS.length === 0) {
+        return;
+      }
 
-    function showHeroPhoto(idx) {
-      const item = PROJECT_PHOTOS[idx];
-      heroImg.src = item.file;
-      heroCaption.textContent = item.info || "";
-    }
+      const pickedFile = localStorage.getItem("needaman_hero_file");
+      let currentIndex = 0;
 
-    showHeroPhoto(currentIndex);
-    heroImg.style.transition = 'opacity 0.6s ease-in-out';
+      if (pickedFile) {
+        const foundIdx = PROJECT_PHOTOS.findIndex(p => p.file === pickedFile);
+        if (foundIdx > -1) currentIndex = foundIdx;
+      }
 
-    heroImg.onerror = () => {
-      currentIndex = (currentIndex + 1) % PROJECT_PHOTOS.length;
+      function showHeroPhoto(idx) {
+        const item = PROJECT_PHOTOS[idx];
+        if (!item) return;
+
+        heroImg.src = item.file;
+        heroImg.alt = item.info || "Needaman Carpentry & Maintenance project";
+        if (heroCaption) {
+          heroCaption.textContent = item.info || "";
+        }
+      }
+
+      // Show initial photo immediately
       showHeroPhoto(currentIndex);
-      heroImg.style.opacity = 1;
-    };
+      heroImg.style.transition = "opacity 0.6s ease-in-out";
 
-    setInterval(() => {
-      heroImg.style.opacity = 0;
-      setTimeout(() => {
-        currentIndex = (currentIndex + 1) % PROJECT_PHOTOS.length;
-        showHeroPhoto(currentIndex);
-        heroImg.style.opacity = 1;
-      }, 600);
-    }, 4000);
+      // Skip broken files safely without locking up the browser
+      let errorCount = 0;
+      heroImg.onerror = () => {
+        errorCount++;
+        if (errorCount < PROJECT_PHOTOS.length) {
+          currentIndex = (currentIndex + 1) % PROJECT_PHOTOS.length;
+          showHeroPhoto(currentIndex);
+          heroImg.style.opacity = 1;
+        }
+      };
+
+      // Rotate smoothly every 4 seconds
+      if (PROJECT_PHOTOS.length > 1) {
+        setInterval(() => {
+          heroImg.style.opacity = 0;
+          setTimeout(() => {
+            currentIndex = (currentIndex + 1) % PROJECT_PHOTOS.length;
+            showHeroPhoto(currentIndex);
+            heroImg.style.opacity = 1;
+          }, 600);
+        }, 4000);
+      }
+    });
   </script>
 </body>
 </html>
+
