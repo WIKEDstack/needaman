@@ -4,7 +4,7 @@ const PROJECT_PHOTOS = [
   { file: "imagepg3.webp", info: "" },
   { file: "imagepg4.webp", info: "" },
   { file: "imagepg5.webp", info: "" },
-  { file: "imagepg6.webp", info: "" },
+
   { file: "imagepg7.webp", info: "" },
   { file: "imagepg8.webp", info: "" },
   { file: "imagepg9.webp", info: "" },
