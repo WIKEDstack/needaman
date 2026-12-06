@@ -65,6 +65,7 @@
     <div class="hero-media-wrapper">
       <div class="est-badge">EST. 1999</div>
       <img id="hero-photo" src="imagepg1.webp" alt="Needaman Carpentry Feature Project" class="hero-photo">
+      <div id="hero-caption" style="color: #d4af37; font-size: 0.92rem; font-weight: 500; margin-top: 10px; min-height: 20px; letter-spacing: 0.4px;"></div>
     </div>
 
     <div class="hero-content">
@@ -72,7 +73,7 @@
       <p>Quality Finish Carpentry, Wainscoting, Renovations &amp; Property Maintenance across Caboolture, Bribie Island, Sunshine Coast &amp; Brisbane North.</p>
       <div class="hero-actions">
         <a href="contact-us.html" class="btn">Get a FREE Quote</a>
-        <a href="gallery.html" class="btn btn-outline">View All 147 Projects</a>
+        <a href="gallery.html" class="btn btn-outline">View Project Gallery</a>
       </div>
 
       <div style="margin-top: 22px;">
@@ -88,11 +89,8 @@
     <div class="container" style="text-align:center;">
       <h2 class="section-title">Subscribe</h2>
       <p class="section-subtitle">Sign up with your email address to receive updates and news.</p>
-      <form action="https://api.web3forms.com/submit" method="POST" class="subscribe-box">
-        <input type="hidden" name="access_key" value="41d42646-bbca-47fb-978d-6c57c0bf2c7f">
-        <input type="hidden" name="subject" value="New Newsletter Subscriber - Needaman Website">
-        <input type="hidden" name="redirect" value="https://needaman.com.au/thanks.html">
-        <input type="checkbox" name="botcheck" style="display: none;">
+      <form action="https://formsubmit.co/needaman61@gmail.com" method="POST" class="subscribe-box">
+        <input type="hidden" name="subject" value="New Website Newsletter Subscriber">
         <input type="email" name="email" placeholder="Email Address" required>
         <button type="submit" class="btn">Sign up</button>
       </form>
@@ -108,34 +106,38 @@
     <p class="copyright">Copyright &copy; 2026 Needaman Carpentry &amp; Maintenance - All Rights Reserved.</p>
   </footer>
 
+  <script src="photos.js?v=1"></script>
   <script>
     const heroImg = document.querySelector('.hero-photo');
-    const urlParams = new URLSearchParams(window.location.search);
-    const picked = parseInt(urlParams.get('hero') || localStorage.getItem('needaman_hero_photo'), 10);
-
-    const photos = Array.from({ length: 147 }, (_, i) => i + 1).sort(() => Math.random() - 0.5);
-
-    if (picked >= 1 && picked <= 147) {
-      const existingIndex = photos.indexOf(picked);
-      if (existingIndex > -1) photos.splice(existingIndex, 1);
-      photos.unshift(picked);
-    }
+    const heroCaption = document.getElementById('hero-caption');
+    const pickedFile = localStorage.getItem('needaman_hero_file');
 
     let currentIndex = 0;
-    heroImg.src = `imagepg${photos[0]}.webp`;
+    if (pickedFile) {
+      const foundIdx = PROJECT_PHOTOS.findIndex(p => p.file === pickedFile);
+      if (foundIdx > -1) currentIndex = foundIdx;
+    }
+
+    function showHeroPhoto(idx) {
+      const item = PROJECT_PHOTOS[idx];
+      heroImg.src = item.file;
+      heroCaption.textContent = item.info || "";
+    }
+
+    showHeroPhoto(currentIndex);
     heroImg.style.transition = 'opacity 0.6s ease-in-out';
 
     heroImg.onerror = () => {
-      currentIndex = (currentIndex + 1) % photos.length;
-      heroImg.src = `imagepg${photos[currentIndex]}.webp`;
+      currentIndex = (currentIndex + 1) % PROJECT_PHOTOS.length;
+      showHeroPhoto(currentIndex);
       heroImg.style.opacity = 1;
     };
 
     setInterval(() => {
       heroImg.style.opacity = 0;
       setTimeout(() => {
-        currentIndex = (currentIndex + 1) % photos.length;
-        heroImg.src = `imagepg${photos[currentIndex]}.webp`;
+        currentIndex = (currentIndex + 1) % PROJECT_PHOTOS.length;
+        showHeroPhoto(currentIndex);
         heroImg.style.opacity = 1;
       }, 600);
     }, 4000);
