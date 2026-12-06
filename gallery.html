@@ -209,3 +209,42 @@
             captionBox.style.color = '#1c1c1c';
             captionBox.style.fontWeight = '500';
             captionBox.style.lineHeight = '1.35';
+                        captionBox.textContent = photo.info;
+            item.appendChild(captionBox);
+          }
+
+          item.onclick = () => {
+            selectedPhotoFile = photo.file;
+            lightboxImg.src = photo.file;
+            lightboxCaption.textContent = photo.info
+              ? `#${idx + 1} — ${photo.info} (${photo.file})`
+              : `Photo #${idx + 1} (${photo.file})`;
+            lightbox.classList.add('open');
+          };
+        }
+
+        gallery.appendChild(item);
+      });
+    }
+
+    copyPhotosBtn.onclick = () => {
+      const lines = workingPhotos.map(p => {
+        const cleanInfo = (p.info || '').replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+        return `  { file: "${p.file}", info: "${cleanInfo}" }`;
+      });
+      const output = `const PROJECT_PHOTOS = [\n${lines.join(',\n')}\n];\n`;
+      navigator.clipboard.writeText(output).then(() => {
+        copyStatus.textContent = 'Copied! Now open photos.js on GitHub, paste, and click Commit.';
+      });
+    };
+
+    setHeroBtn.onclick = () => {
+      localStorage.setItem('needaman_hero_file', selectedPhotoFile);
+      window.location.href = 'index.html';
+    };
+
+    renderGallery();
+  </script>
+</body>
+</html>
+
