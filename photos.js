@@ -22,7 +22,7 @@ const PROJECT_PHOTOS = [
   { file: "imagepg22.webp", info: "pation ceiling in oak t&g" },
   { file: "imagepg23.webp", info: "manufactured facia onsite to suit application" },
   { file: "imagepg24.webp", info: "280 x 30 merbau with 20mm rebate for t&g" },
-  { file: "imagepg25.webp", info: "3 story timber fram i chippy, 1 apprentice" },
+  { file: "imagepg25.webp", info: "3 story timber frame i chippy, 1 apprentice" },
   { file: "imagepg26.webp", info: "" },
   { file: "imagepg27.webp", info: "BBQ area above 4 car garage" },
   { file: "imagepg28.webp", info: "BBQ area above 4 car garage" },
