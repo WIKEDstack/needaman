@@ -66,6 +66,7 @@ header {
 .logo-box {
   background: #ffffff;
   padding: 16px 22px;
+  margin-left: -20px;
   display: flex;
   align-items: center;
   justify-content: center;
